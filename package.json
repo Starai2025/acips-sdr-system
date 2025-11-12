@@ -1,0 +1,34 @@
+{
+  "name": "acips",
+  "version": "1.0.0",
+  "description": "Agentic Competitive Intelligence Prospecting System",
+  "main": "src/orchestrator.js",
+  "scripts": {
+    "dev": "concurrently \"npx live-server public --port=4000\" \"nodemon --watch src\"",
+    "watch": "nodemon --watch data --exec \"node src/utils/testRun.js\"",
+    "rebuild": "node -e \"require('fs-extra').emptyDirSync('data'); require('fs-extra').emptyDirSync('logs')\" && node src/utils/testRun.js",
+    "test": "node src/utils/testRun.js",
+    "qa": "node src/agents/vega.js --full"
+  },
+  "keywords": [
+    "competitive-intelligence",
+    "personas",
+    "prospecting",
+    "automation"
+  ],
+  "author": "A.C.I.P.S. Team",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "axios": "^1.13.2",
+    "dotenv": "^16.3.1",
+    "fs-extra": "^11.2.0",
+    "playwright": "^1.40.0",
+    "snoowrap": "^1.23.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.2"
+  }
+}
